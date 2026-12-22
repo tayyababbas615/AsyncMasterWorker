@@ -1,0 +1,71 @@
+
+  ════════════════════════════════════════════════════════════
+    PERFORMANCE BENCHMARK (standard)
+  ════════════════════════════════════════════════════════════
+  Machine: 2 logical cores | Ubuntu 24.04.5 LTS | .NET 8.0.34 | X64
+
+Benchmark preset 'standard': workers = [1, 2, 4, 8], runs = 3 (median)
+
+── Prime search 1..10,000 ──
+   sequential            :       0.36 ms   (1,229 primes found | first: 2, 3, 5, 7, 11, 13, 17, 19 ... last: 9949, 9967, 9973)
+   Dynamic workers=1     :       0.62 ms   speedup= 0.57  efficiency=  57 %  imbalance=1.00  correct=YES
+   Dynamic workers=2     :       0.50 ms   speedup= 0.71  efficiency=  36 %  imbalance=2.00  correct=YES
+   Dynamic workers=4     :       0.51 ms   speedup= 0.70  efficiency=  17 %  imbalance=4.00  correct=YES
+   Dynamic workers=8     :       0.48 ms   speedup= 0.74  efficiency=   9 %  imbalance=8.00  correct=YES
+
+── Prime search 1..100,000 ──
+   sequential            :       4.51 ms   (9,592 primes found | first: 2, 3, 5, 7, 11, 13, 17, 19 ... last: 99971, 99989, 99991)
+   Dynamic workers=1     :       5.42 ms   speedup= 0.83  efficiency=  83 %  imbalance=1.00  correct=YES
+   Dynamic workers=2     :       5.43 ms   speedup= 0.83  efficiency=  42 %  imbalance=1.60  correct=YES
+   Dynamic workers=4     :       5.22 ms   speedup= 0.87  efficiency=  22 %  imbalance=2.61  correct=YES
+   Dynamic workers=8     :       5.14 ms   speedup= 0.88  efficiency=  11 %  imbalance=5.48  correct=YES
+
+── Prime search 1..1,000,000 ──
+   sequential            :      75.27 ms   (78,498 primes found | first: 2, 3, 5, 7, 11, 13, 17, 19 ... last: 999961, 999979, 999983)
+   Dynamic workers=1     :      76.92 ms   speedup= 0.98  efficiency=  98 %  imbalance=1.00  correct=YES
+   Dynamic workers=2     :      49.08 ms   speedup= 1.53  efficiency=  77 %  imbalance=1.04  correct=YES
+   Dynamic workers=4     :      38.86 ms   speedup= 1.94  efficiency=  48 %  imbalance=1.05  correct=YES
+   Dynamic workers=8     :      40.56 ms   speedup= 1.86  efficiency=  23 %  imbalance=1.26  correct=YES
+
+── Prime search 1..5,000,000 ──
+   sequential            :     705.41 ms   (348,513 primes found | first: 2, 3, 5, 7, 11, 13, 17, 19 ... last: 4999961, 4999963, 4999999)
+   Dynamic workers=1     :     697.08 ms   speedup= 1.01  efficiency= 101 %  imbalance=1.00  correct=YES
+   Dynamic workers=2     :     366.91 ms   speedup= 1.92  efficiency=  96 %  imbalance=1.00  correct=YES
+   Dynamic workers=4     :     360.46 ms   speedup= 1.96  efficiency=  49 %  imbalance=1.01  correct=YES
+   Dynamic workers=8     :     358.48 ms   speedup= 1.97  efficiency=  25 %  imbalance=1.04  correct=YES
+   Static  workers=1     :     613.44 ms   speedup= 1.15  efficiency= 115 %  imbalance=1.00  correct=YES
+   Static  workers=2     :     439.11 ms   speedup= 1.61  efficiency=  80 %  imbalance=1.20  correct=YES
+   Static  workers=4     :     380.57 ms   speedup= 1.85  efficiency=  46 %  imbalance=1.30  correct=YES
+   Static  workers=8     :     371.09 ms   speedup= 1.90  efficiency=  24 %  imbalance=1.19  correct=YES
+
+── Matrix multiply 200x200 ──
+   sequential            :       8.73 ms   (C is 200x200 | checksum (sum of all cells) = 162,071,602 | C[0,0] = 3,847, C[199,199] = 4,306)
+   Dynamic workers=1     :       8.40 ms   speedup= 1.04  efficiency= 104 %  imbalance=1.00  correct=YES
+   Dynamic workers=2     :       6.63 ms   speedup= 1.32  efficiency=  66 %  imbalance=1.16  correct=YES
+   Dynamic workers=4     :       5.98 ms   speedup= 1.46  efficiency=  37 %  imbalance=2.10  correct=YES
+   Dynamic workers=8     :       6.92 ms   speedup= 1.26  efficiency=  16 %  imbalance=3.99  correct=YES
+
+── Matrix multiply 400x400 ──
+   sequential            :      68.43 ms   (C is 400x400 | checksum (sum of all cells) = 1,295,530,256 | C[0,0] = 7,654, C[399,399] = 7,355)
+   Dynamic workers=1     :      67.06 ms   speedup= 1.02  efficiency= 102 %  imbalance=1.00  correct=YES
+   Dynamic workers=2     :      40.42 ms   speedup= 1.69  efficiency=  85 %  imbalance=1.02  correct=YES
+   Dynamic workers=4     :      37.54 ms   speedup= 1.82  efficiency=  46 %  imbalance=1.06  correct=YES
+   Dynamic workers=8     :      34.89 ms   speedup= 1.96  efficiency=  25 %  imbalance=1.53  correct=YES
+
+── Matrix multiply 800x800 ──
+   sequential            :     575.23 ms   (C is 800x800 | checksum (sum of all cells) = 10,369,462,562 | C[0,0] = 15,736, C[799,799] = 17,604)
+   Dynamic workers=1     :     657.19 ms   speedup= 0.88  efficiency=  88 %  imbalance=1.00  correct=YES
+   Dynamic workers=2     :     307.51 ms   speedup= 1.87  efficiency=  94 %  imbalance=1.01  correct=YES
+   Dynamic workers=4     :     307.99 ms   speedup= 1.87  efficiency=  47 %  imbalance=1.02  correct=YES
+   Dynamic workers=8     :     338.99 ms   speedup= 1.70  efficiency=  21 %  imbalance=1.04  correct=YES
+   Static  workers=1     :     647.07 ms   speedup= 0.89  efficiency=  89 %  imbalance=1.00  correct=YES
+   Static  workers=2     :     337.07 ms   speedup= 1.71  efficiency=  85 %  imbalance=1.03  correct=YES
+   Static  workers=4     :     346.52 ms   speedup= 1.66  efficiency=  42 %  imbalance=1.07  correct=YES
+   Static  workers=8     :     336.23 ms   speedup= 1.71  efficiency=  21 %  imbalance=1.06  correct=YES
+
+All parallel results are identical to the sequential results ✔
+
+Saved:
+  /home/claude/AsyncMasterWorker/run/results/benchmark_results.csv
+  /home/claude/AsyncMasterWorker/run/results/benchmark_results.md
+  /home/claude/AsyncMasterWorker/run/results/benchmark_report.html   ← open in a browser for the charts
